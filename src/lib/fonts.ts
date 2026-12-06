@@ -1,85 +1,148 @@
-import {
-  Open_Sans,
-  Lato,
-  Raleway,
-  Faustina,
-  Cantata_One,
-  Fauna_One,
-  Montserrat,
-  Cinzel,
-  Lora,
-  Quattrocento,
-} from 'next/font/google'
+// Self-hosted fonts. Every family is loaded with next/font/local from woff2
+// files committed under src/fonts/, so `next build` never contacts Google.
+// The Google Fonts loader (next/font/google) downloads from
+// fonts.googleapis.com at build time, and a slow or failed fetch broke CI,
+// Lighthouse and the Pages deploy (FreeForCharity/FFC-IN-Footer_Only_Template#163).
+// __tests__/lib/fonts.test.ts fails if that loader comes back.
+//
+// Files are the @fontsource 5.3.0 builds, each family with its SIL Open Font
+// License in src/fonts/<family>/LICENSE. A family with a variable build loads
+// ONE `<family>-<subset>-wght-<style>.woff2` covering a weight range (the same
+// single file the Google loader served); the others load one file per weight.
+// Export names, CSS variable names, weights and preload settings are the same
+// as the Google version, so no page or style edits are needed.
+//
+// next/font/local requires literal options at module scope, which is why each
+// family is spelled out rather than built by a helper.
+import localFont from 'next/font/local'
 
-// Configure fonts with proper subsets and display strategy
-export const openSans = Open_Sans({
-  subsets: ['latin'],
+export const openSans = localFont({
+  src: [
+    {
+      path: '../fonts/open-sans/open-sans-latin-wght-normal.woff2',
+      weight: '300 800',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-open-sans',
-  weight: ['400', '500', '600', '700', '800'],
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 })
 
-export const lato = Lato({
-  subsets: ['latin'],
+export const lato = localFont({
+  src: [
+    { path: '../fonts/lato/lato-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/lato/lato-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-lato',
-  weight: ['400', '700'],
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 })
 
-export const raleway = Raleway({
-  subsets: ['latin'],
+export const raleway = localFont({
+  src: [
+    {
+      path: '../fonts/raleway/raleway-latin-wght-normal.woff2',
+      weight: '100 900',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-raleway',
-  weight: ['400', '500', '600', '700'],
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 })
 
-export const faustina = Faustina({
-  subsets: ['latin'],
+export const faustina = localFont({
+  src: [
+    {
+      path: '../fonts/faustina/faustina-latin-wght-normal.woff2',
+      weight: '300 800',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-faustina',
-  weight: ['400', '500', '600', '700'],
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-export const cantataOne = Cantata_One({
-  subsets: ['latin'],
+export const cantataOne = localFont({
+  src: [
+    {
+      path: '../fonts/cantata-one/cantata-one-latin-400-normal.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-cantata-one',
-  weight: '400',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-export const faunaOne = Fauna_One({
-  subsets: ['latin'],
+export const faunaOne = localFont({
+  src: [
+    { path: '../fonts/fauna-one/fauna-one-latin-400-normal.woff2', weight: '400', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-fauna-one',
-  weight: '400',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-export const montserrat = Montserrat({
-  subsets: ['latin'],
+export const montserrat = localFont({
+  src: [
+    {
+      path: '../fonts/montserrat/montserrat-latin-wght-normal.woff2',
+      weight: '100 900',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-montserrat',
-  weight: ['400', '500', '600', '700'],
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 })
 
-export const cinzel = Cinzel({
-  subsets: ['latin'],
+export const cinzel = localFont({
+  src: [
+    { path: '../fonts/cinzel/cinzel-latin-wght-normal.woff2', weight: '400 900', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-cinzel',
-  weight: ['400', '500', '600', '700'],
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-// Memorial / bio site typography (matches original WordPress Divi theme on aprilhansen.com)
-export const lora = Lora({
-  subsets: ['latin'],
+export const lora = localFont({
+  src: [
+    { path: '../fonts/lora/lora-latin-wght-normal.woff2', weight: '400 700', style: 'normal' },
+    { path: '../fonts/lora/lora-latin-wght-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-lora',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-export const quattrocento = Quattrocento({
-  subsets: ['latin'],
+export const quattrocento = localFont({
+  src: [
+    {
+      path: '../fonts/quattrocento/quattrocento-latin-400-normal.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/quattrocento/quattrocento-latin-700-normal.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
   display: 'swap',
   variable: '--font-quattrocento',
-  weight: ['400', '700'],
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
