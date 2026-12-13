@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 /**
  * Footer — quiet attribution and policy links for the aprilhansen.com
@@ -34,7 +35,22 @@ const Footer: React.FC = () => {
             className="text-[var(--ah-primary)] underline decoration-[var(--ah-gold)] underline-offset-4 hover:decoration-[var(--ah-primary)] transition-colors"
           >
             Free For Charity
-          </Link>{' '}
+          </Link>
+          {manageThisSiteHref() && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageThisSiteHref() ?? undefined}
+                rel="noopener"
+                className="text-[var(--ah-primary)] underline decoration-[var(--ah-gold)] underline-offset-4 hover:decoration-[var(--ah-primary)] transition-colors"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}{' '}
           — a US 501(c)(3) nonprofit to which she volunteered her graphic design services.
         </p>
 
