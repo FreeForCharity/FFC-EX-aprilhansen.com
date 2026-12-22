@@ -35,7 +35,8 @@ const Footer: React.FC = () => {
             className="text-[var(--ah-primary)] underline decoration-[var(--ah-gold)] underline-offset-4 hover:decoration-[var(--ah-primary)] transition-colors"
           >
             Free For Charity
-          </Link>
+          </Link>{' '}
+          — a US 501(c)(3) nonprofit to which she volunteered her graphic design services.
           {manageThisSiteHref() && (
             <>
               {' | '}
@@ -50,8 +51,7 @@ const Footer: React.FC = () => {
                 {MANAGE_THIS_SITE_TEXT}
               </a>
             </>
-          )}{' '}
-          — a US 501(c)(3) nonprofit to which she volunteered her graphic design services.
+          )}
         </p>
 
         <nav aria-label="Site policies" className="mb-8">
